@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #0e100f;
+    --foreground: #f2f2f2;
+    --card: #191f19;
+    --secondary: #1e1e1f;
+    --muted: #262626;
+    --muted-foreground: #a1a1aa;
+    --border: #27272a;
+    --primary: #a8e524;
+    --primary-glow: #c0ef83;
+    --primary-foreground: #0f1703;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    caret-color: var(--primary);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #a8e524;
+    color: #0f1703;
+  }
+
+  .lime-surface ::selection {
+    background-color: #0f1703;
+    color: #a8e524;
+  }
+}
+
+.font-serif-ital {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+}
+
+.font-mono-display {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e100f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8e524;
+}
+
+/* Hero subtle dark-green grid */
+.hero-grid-bg {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, #3344223e 1px, transparent 1px),
+    linear-gradient(to bottom, #3344223e 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+}
+
+/* Chamfered Hero & Project Polygon Clips */
+.polygon-hero {
+  clip-path: polygon(19% 0%, 100% 0%, 100% 85%, 81% 100%, 0% 100%, 0% 15%);
+}
+
+.polygon-project {
+  clip-path: polygon(13% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 18%);
+}
+
+.polygon-testimonial {
+  clip-path: polygon(0% 0%, 88% 0%, 100% 13%, 100% 100%, 0% 100%);
+}
+
+/* Luminous Lime & White Glow Utilities */
+.glow-primary {
+  box-shadow: 0 0 28px rgba(168, 229, 36, 0.38);
+}
+
+.glow-text {
+  transition: text-shadow 0.25s ease, color 0.25s ease;
+}
+
+.glow-text:hover {
+  text-shadow: 0 0 26px rgba(168, 229, 36, 0.65);
+}
+
+.glow-text-white:hover {
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.55);
+}
+
+/* Glitch hover treatment for hero portrait matching anish7.me */
+.glitch-portrait {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+  filter: grayscale(100%) contrast(1.16) brightness(0.98);
+}
+
+.glitch-layer-1,
+.glitch-layer-2 {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.glitch-container:hover .glitch-portrait {
+  transform: scale(1.06);
+  filter: grayscale(25%) contrast(1.22);
+}
+
+.glitch-container:hover .glitch-layer-1 {
+  opacity: 0.45;
+  transform: translate(-5px, 2px) scale(1.06);
+  filter: grayscale(100%) contrast(1.4) drop-shadow(-3px 0 #7300ff);
+}
+
+.glitch-container:hover .glitch-layer-2 {
+  opacity: 0.45;
+  transform: translate(5px, -2px) scale(1.06);
+  filter: grayscale(100%) contrast(1.4) drop-shadow(3px 0 #f5132a);
+}
+
+/* 3D Menu Pill Perspective Flip */
+.perspective-btn {
+  perspective: 400px;
+}
+
+.perspective-text {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.perspective-btn:hover .perspective-text {
+  transform: rotateX(90deg);
+}
+
+.perspective-face-front {
+  transform: translateZ(16px);
+}
+
+.perspective-face-back {
+  transform: rotateX(-90deg) translateZ(16px);
+}
+
+/* Marquee animation matching anish7.me logo-cloud */
+@keyframes logo-cloud {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-logo-cloud {
+  animation: logo-cloud 26s linear infinite;
+}
+
+.animate-logo-cloud:hover {
+  animation-play-state: paused;
+}
+
+/* Curved horizon inside Email CTA card */
+.cta-horizon {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-horizon::after {
+  content: '';
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -68%;
+  height: 115%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at top, #171d10 0%, #0e100f 70%);
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-horizon:hover::after {
+  transform: translateY(-10px) scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-cloud {
+    animation: none !important;
+  }
+}
