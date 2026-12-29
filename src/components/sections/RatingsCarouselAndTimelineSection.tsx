@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ExternalLink, Quote, Star } from 'lucide-react';
 import { ENGINEERING_DISPATCHES, EXPERIENCE_TIMELINE, RATING_CARDS } from '../../data/portfolioData';
+import { SectionAvatarBadge } from '../ui/SectionAvatarBadge';
 
 interface CarouselCard {
   id: string;
@@ -46,6 +47,15 @@ export function RatingsCarouselAndTimelineSection() {
   return (
     <section id="ratings" className="relative overflow-hidden bg-[#0E100F] py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mb-4">
+          <SectionAvatarBadge
+            label="Verified Metrics"
+            popupNote="AIR 314 · 576+ LeetCode"
+            variant="dark"
+            size="md"
+            align="center"
+          />
+        </div>
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -165,6 +175,15 @@ export function RatingsCarouselAndTimelineSection() {
         <div id="dispatches" className="mt-24 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: LinkedIn Post & Engineering Decision Logs */}
           <div className="space-y-4 lg:col-span-6">
+            <div className="mb-1">
+              <SectionAvatarBadge
+                label="Dispatches"
+                popupNote="#buildinpublic"
+                variant="dark"
+                size="sm"
+                align="start"
+              />
+            </div>
             <div className="flex items-center justify-between">
               <h3 className="text-2xl font-medium text-white">
                 LinkedIn &amp; <span className="font-serif-ital text-3xl text-[#A8E524]">Dispatches</span>
@@ -211,6 +230,15 @@ export function RatingsCarouselAndTimelineSection() {
 
           {/* Right: Experience & Education Timeline */}
           <div className="lg:col-span-6">
+            <div className="mb-3">
+              <SectionAvatarBadge
+                label="Journey"
+                popupNote="TMSL CSE '27"
+                variant="dark"
+                size="sm"
+                align="start"
+              />
+            </div>
             <h3 className="text-2xl font-medium text-white">
               Experience &amp; <span className="font-serif-ital text-3xl text-[#A8E524]">Education</span>
             </h3>

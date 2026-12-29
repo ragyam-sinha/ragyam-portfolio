@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, Database, Monitor, Palette } from 'lucide-react';
 import { GITHUB_LANGUAGE_BYTES, LEETCODE_DEEP_DIVE } from '../../data/portfolioData';
+import { SectionAvatarBadge } from '../ui/SectionAvatarBadge';
 import { TechIconCloud3D } from '../ui/TechIconCloud3D';
 
 function CountUpMetric({ target, suffix = '', prefix = '' }: { target: number; suffix?: string; prefix?: string }) {
@@ -82,6 +83,15 @@ export function StickyAboutAndBentoSection({ onOpenResume }: StickyAboutAndBento
               transition={{ duration: 0.6 }}
               className="lg:col-span-7"
             >
+              <div className="mb-4">
+                <SectionAvatarBadge
+                  label="About Ragyam"
+                  popupNote="Full-Stack & AI/ML"
+                  variant="lime"
+                  size="sm"
+                  align="start"
+                />
+              </div>
               <p className="text-2xl font-medium leading-[1.22] tracking-tight text-[#0F1703] sm:text-4xl lg:text-[2.75rem]">
                 Helping products &amp; teams stand out in the AI era. Together we build systems that are fast,
                 fault-tolerant, and always on the cutting edge.
@@ -152,6 +162,15 @@ export function StickyAboutAndBentoSection({ onOpenResume }: StickyAboutAndBento
 
       {/* Part 2: "Focusing on the Best" Bento Grid matching uploaded screenshot */}
       <div id="stack" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+        <div className="mb-4">
+          <SectionAvatarBadge
+            label="Tech Stack"
+            popupNote="26+ Tools & Frameworks"
+            variant="dark"
+            size="md"
+            align="center"
+          />
+        </div>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

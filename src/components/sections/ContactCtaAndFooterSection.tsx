@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { Send } from 'lucide-react';
 import { PROFILE } from '../../data/portfolioData';
+import { SectionAvatarBadge } from '../ui/SectionAvatarBadge';
 
 interface ContactCtaAndFooterSectionProps {
   onOpenChat: () => void;
@@ -79,6 +80,15 @@ export function ContactCtaAndFooterSection({ onOpenChat, onOpenResume }: Contact
           className="cta-horizon lime-surface mx-auto max-w-4xl rounded-3xl bg-gradient-to-b from-[#A8E524] to-[#A8E524]/70 px-6 py-16 text-center text-[#0F1703] shadow-[0_24px_90px_rgba(168,229,36,0.18)] sm:px-12 sm:py-20"
         >
           <div className="relative z-10">
+            <div className="mb-4">
+              <SectionAvatarBadge
+                label="Let's Connect"
+                popupNote="Say Hello — Open to Work!"
+                variant="lime"
+                size="md"
+                align="center"
+              />
+            </div>
             <h2 className="text-4xl font-semibold tracking-tight text-[#0F1703] sm:text-5xl">
               Let&apos;s create great things together
             </h2>

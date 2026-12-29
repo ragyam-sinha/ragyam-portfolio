@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, FileSearch, Github, Sparkles } from 'lucide-react';
 import { PROJECTS, ProjectItem } from '../../data/portfolioData';
+import { SectionAvatarBadge } from '../ui/SectionAvatarBadge';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -83,6 +84,15 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
       <div className="pointer-events-none absolute left-1/2 top-20 h-44 w-96 -translate-x-1/2 rounded-full bg-[#A8E524]/14 blur-[110px]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 sm:px-8">
+        <div className="mb-4">
+          <SectionAvatarBadge
+            label="Selected Work"
+            popupNote="8 Real Shipped Builds"
+            variant="dark"
+            size="md"
+            align="center"
+          />
+        </div>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
